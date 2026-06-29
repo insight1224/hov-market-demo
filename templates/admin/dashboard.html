@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | HOV Market{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+  <div class="admin-topbar">
+    <div>
+      <p class="section-eyebrow">Store Administration</p>
+      <h1>Dashboard</h1>
+      <p>Review store performance, recent orders, and inventory alerts.</p>
+    </div>
+
+    <div class="admin-topbar-actions">
+      <a href="{{ url_for('shop') }}" class="admin-secondary-button">
+        View Store
+      </a>
+
+      <a href="{{ url_for('admin_logout') }}" class="admin-logout-button">
+        Log Out
+      </a>
+    </div>
+  </div>
+
+  <nav class="admin-navigation">
+    <a class="is-active" href="{{ url_for('admin_dashboard') }}">Overview</a>
+    <a href="{{ url_for('admin_orders') }}">Orders</a>
+    <a href="{{ url_for('shop') }}">Products</a>
+    <span>Customers</span>
+    <span>Analytics</span>
+  </nav>
+
+  <section class="admin-metrics-grid">
+    <article class="admin-metric-card">
+      <div>
+        <p>Total Revenue</p>
+        <strong>${{ "%.2f"|format(metrics['total_revenue']) }}</strong>
+      </div>
+      <span class="metric-icon">$</span>
+    </article>
+
+    <article class="admin-metric-card">
+      <div>
+        <p>Total Orders</p>
+        <strong>{{ metrics['total_orders'] }}</strong>
+      </div>
+      <span class="metric-icon">#</span>
+    </article>
+
+    <article class="admin-metric-card">
+      <div>
+        <p>Average Order</p>
+        <strong>${{ "%.2f"|format(metrics['average_order_value']) }}</strong>
+      </div>
+      <span class="metric-icon">↗</span>
+    </article>
+
+    <article class="admin-metric-card">
+      <div>
+        <p>New Orders</p>
+        <strong>{{ metrics['new_orders'] or 0 }}</strong>
+      </div>
+      <span class="metric-icon">!</span>
+    </article>
+  </section>
+
+  <section class="admin-dashboard-grid">
+    <div class="admin-panel">
+      <div class="admin-panel-heading">
+        <div>
+          <p class="section-eyebrow">Recent Activity</p>
+          <h2>Recent Orders</h2>
+        </div>
+
+        <a href="{{ url_for('admin_orders') }}">View All Orders →</a>
+      </div>
+
+      {% if recent_orders %}
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for order in recent_orders %}
+                <tr>
+                  <td>
+                    <strong>{{ order['order_number'] }}</strong>
+                  </td>
+
+                  <td>
+                    <span>{{ order['customer_name'] }}</span>
+                    <small>{{ order['email'] }}</small>
+                  </td>
+
+                  <td>{{ order['created_at'][:10] }}</td>
+
+                  <td>
+                    <span class="admin-status status-{{ order['order_status']|lower|replace(' ', '-') }}">
+                      {{ order['order_status'] }}
+                    </span>
+                  </td>
+
+                  <td>
+                    <strong>${{ "%.2f"|format(order['total']) }}</strong>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="admin-empty-state">
+          <h3>No orders yet</h3>
+          <p>
+            Place a test order through the storefront to populate this
+            dashboard.
+          </p>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="admin-panel">
+      <div class="admin-panel-heading">
+        <div>
+          <p class="section-eyebrow">Inventory</p>
+          <h2>Low Stock</h2>
+        </div>
+      </div>
+
+      {% if low_stock_products %}
+        <div class="low-stock-list">
+          {% for product in low_stock_products %}
+            <article class="low-stock-item">
+              <img
+                src="{{ product['image'] }}"
+                alt="{{ product['name'] }}"
+              >
+
+              <div>
+                <strong>{{ product['name'] }}</strong>
+                <span>{{ product['category'] }}</span>
+              </div>
+
+              <p>
+                {{ product['stock'] }}
+                <span>left</span>
+              </p>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="admin-muted-text">
+          No products are currently low in stock.
+        </p>
+      {% endif %}
+    </aside>
+  </section>
+
+  <section class="admin-panel admin-summary-panel">
+    <div class="admin-panel-heading">
+      <div>
+        <p class="section-eyebrow">Store Workflow</p>
+        <h2>Order Management Overview</h2>
+      </div>
+    </div>
+
+    <div class="admin-workflow-grid">
+      <article>
+        <span>01</span>
+        <h3>New Order</h3>
+        <p>A customer submits an order through the storefront checkout.</p>
+      </article>
+
+      <article>
+        <span>02</span>
+        <h3>Processing</h3>
+        <p>The business reviews payment, inventory, and fulfillment details.</p>
+      </article>
+
+      <article>
+        <span>03</span>
+        <h3>Shipped</h3>
+        <p>The status is updated and tracking would be sent to the customer.</p>
+      </article>
+
+      <article>
+        <span>04</span>
+        <h3>Delivered</h3>
+        <p>The order is completed and marked delivered in the dashboard.</p>
+      </article>
+    </div>
+  </section>
+</section>
+{% endblock %}

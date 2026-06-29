@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="HOV Market is a demonstration ecommerce experience created by House of Visuals."
+  >
+
+  <title>{% block title %}HOV Market{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/styles.css') }}"
+  >
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <p>Free standard shipping on orders over $75</p>
+  </div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="store-logo" href="{{ url_for('home') }}">
+        <span class="store-logo-main">HOV</span>
+        <span class="store-logo-sub">MARKET</span>
+      </a>
+
+      <nav class="desktop-navigation" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('shop') }}">Shop All</a>
+        <a href="{{ url_for('shop', category='T-Shirts') }}">T-Shirts</a>
+        <a href="{{ url_for('shop', category='Hoodies') }}">Hoodies</a>
+        <a href="{{ url_for('shop', category='Accessories') }}">Accessories</a>
+        <a href="{{ url_for('shop', category='Business Apparel') }}">
+          Business Apparel
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="header-icon"
+          href="{{ url_for('shop') }}"
+          aria-label="Search products"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+        </a>
+
+        <a
+          class="header-icon account-icon"
+          href="{{ url_for('admin_login') }}"
+          aria-label="Store administration"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+          </svg>
+        </a>
+
+        <a
+          class="header-icon cart-icon"
+          href="{{ url_for('cart') }}"
+          aria-label="Shopping cart with {{ cart_count }} items"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H7"></path>
+            <circle cx="10" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+          </svg>
+
+          <span class="cart-count">{{ cart_count }}</span>
+        </a>
+      </div>
+    </div>
+
+    <nav
+      class="mobile-navigation"
+      id="mobileNavigation"
+      aria-label="Mobile navigation"
+    >
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('shop') }}">Shop All</a>
+      <a href="{{ url_for('shop', category='T-Shirts') }}">T-Shirts</a>
+      <a href="{{ url_for('shop', category='Hoodies') }}">Hoodies</a>
+      <a href="{{ url_for('shop', category='Accessories') }}">Accessories</a>
+      <a href="{{ url_for('shop', category='Business Apparel') }}">
+        Business Apparel
+      </a>
+      <a href="{{ url_for('admin_login') }}">Store Admin</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}">
+            <span>{{ message }}</span>
+
+            <button
+              class="flash-close"
+              type="button"
+              aria-label="Close message"
+            >
+              &times;
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <section class="newsletter-section">
+    <div class="newsletter-content">
+      <p class="section-eyebrow">Stay Connected</p>
+      <h2>Good design, delivered.</h2>
+      <p>
+        Join our list for new releases, special collections and creative
+        inspiration.
+      </p>
+
+      <form class="newsletter-form">
+        <label class="sr-only" for="newsletterEmail">Email address</label>
+
+        <input
+          id="newsletterEmail"
+          type="email"
+          placeholder="Enter your email address"
+          required
+        >
+
+        <button type="submit">Join the List</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="store-logo footer-logo" href="{{ url_for('home') }}">
+          <span class="store-logo-main">HOV</span>
+          <span class="store-logo-sub">MARKET</span>
+        </a>
+
+        <p>
+          A modern ecommerce demonstration designed and developed by House of
+          Visuals.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="{{ url_for('shop') }}">Shop All</a>
+        <a href="{{ url_for('shop', category='T-Shirts') }}">T-Shirts</a>
+        <a href="{{ url_for('shop', category='Hoodies') }}">Hoodies</a>
+        <a href="{{ url_for('shop', category='Accessories') }}">Accessories</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Customer Care</h3>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Size Guide</a>
+        <a href="#">Frequently Asked Questions</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Store Demo</h3>
+        <a href="{{ url_for('admin_login') }}">Admin Dashboard</a>
+        <a href="{{ url_for('cart') }}">Shopping Cart</a>
+        <a href="{{ url_for('checkout') }}">Checkout</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ 2026 }} HOV Market. Demonstration store only.</p>
+
+      <div class="payment-labels" aria-label="Accepted payment concepts">
+        <span>VISA</span>
+        <span>MC</span>
+        <span>AMEX</span>
+        <span>PAY</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="demo-notice">
+    <span>Portfolio Demonstration</span>
+    <p>No real payments are processed through this store.</p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/store.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

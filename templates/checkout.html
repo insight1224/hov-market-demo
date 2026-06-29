@@ -1,0 +1,516 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout | HOV Market{% endblock %}
+
+{% block content %}
+<section class="checkout-page">
+  <div class="checkout-heading">
+    <p class="section-eyebrow">Secure Test Checkout</p>
+    <h1>Complete Your Order</h1>
+
+    <p>
+      This portfolio checkout demonstrates customer information, shipping,
+      payment selection and order confirmation. No real charge will occur.
+    </p>
+  </div>
+
+  <div class="checkout-progress">
+    <div class="checkout-step is-active">
+      <span>1</span>
+      <p>Information</p>
+    </div>
+
+    <div class="checkout-progress-line"></div>
+
+    <div class="checkout-step is-active">
+      <span>2</span>
+      <p>Shipping</p>
+    </div>
+
+    <div class="checkout-progress-line"></div>
+
+    <div class="checkout-step is-active">
+      <span>3</span>
+      <p>Payment</p>
+    </div>
+  </div>
+
+  <form class="checkout-layout" method="post" action="{{ url_for('checkout') }}">
+    <div class="checkout-form-column">
+      <section class="checkout-card">
+        <div class="checkout-card-heading">
+          <span>01</span>
+
+          <div>
+            <h2>Contact Information</h2>
+            <p>Where should we send your order updates?</p>
+          </div>
+        </div>
+
+        <div class="checkout-fields">
+          <div class="form-field form-field-full">
+            <label for="customer_name">Full name</label>
+
+            <input
+              id="customer_name"
+              type="text"
+              name="customer_name"
+              value="{{ form.get('customer_name', '') }}"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email address</label>
+
+            <input
+              id="email"
+              type="email"
+              name="email"
+              value="{{ form.get('email', '') }}"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="phone">
+              Phone number
+              <span>Optional</span>
+            </label>
+
+            <input
+              id="phone"
+              type="tel"
+              name="phone"
+              value="{{ form.get('phone', '') }}"
+              autocomplete="tel"
+            >
+          </div>
+        </div>
+
+        <label class="checkout-checkbox">
+          <input type="checkbox" name="email_updates" checked>
+          <span>Send me order updates and occasional store news.</span>
+        </label>
+      </section>
+
+      <section class="checkout-card">
+        <div class="checkout-card-heading">
+          <span>02</span>
+
+          <div>
+            <h2>Shipping Address</h2>
+            <p>Enter the address where the order would be delivered.</p>
+          </div>
+        </div>
+
+        <div class="checkout-fields">
+          <div class="form-field form-field-full">
+            <label for="address">Street address</label>
+
+            <input
+              id="address"
+              type="text"
+              name="address"
+              value="{{ form.get('address', '') }}"
+              autocomplete="street-address"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="city">City</label>
+
+            <input
+              id="city"
+              type="text"
+              name="city"
+              value="{{ form.get('city', '') }}"
+              autocomplete="address-level2"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="state">State</label>
+
+            <select
+              id="state"
+              name="state"
+              autocomplete="address-level1"
+              required
+            >
+              <option value="">Select a state</option>
+
+              {% set states = [
+                "Alabama",
+                "Alaska",
+                "Arizona",
+                "Arkansas",
+                "California",
+                "Colorado",
+                "Connecticut",
+                "Delaware",
+                "Florida",
+                "Georgia",
+                "Hawaii",
+                "Idaho",
+                "Illinois",
+                "Indiana",
+                "Iowa",
+                "Kansas",
+                "Kentucky",
+                "Louisiana",
+                "Maine",
+                "Maryland",
+                "Massachusetts",
+                "Michigan",
+                "Minnesota",
+                "Mississippi",
+                "Missouri",
+                "Montana",
+                "Nebraska",
+                "Nevada",
+                "New Hampshire",
+                "New Jersey",
+                "New Mexico",
+                "New York",
+                "North Carolina",
+                "North Dakota",
+                "Ohio",
+                "Oklahoma",
+                "Oregon",
+                "Pennsylvania",
+                "Rhode Island",
+                "South Carolina",
+                "South Dakota",
+                "Tennessee",
+                "Texas",
+                "Utah",
+                "Vermont",
+                "Virginia",
+                "Washington",
+                "West Virginia",
+                "Wisconsin",
+                "Wyoming"
+              ] %}
+
+              {% for state in states %}
+                <option
+                  value="{{ state }}"
+                  {% if form.get('state') == state %}selected{% endif %}
+                >
+                  {{ state }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="zip_code">ZIP code</label>
+
+            <input
+              id="zip_code"
+              type="text"
+              name="zip_code"
+              value="{{ form.get('zip_code', '') }}"
+              autocomplete="postal-code"
+              required
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="checkout-card">
+        <div class="checkout-card-heading">
+          <span>03</span>
+
+          <div>
+            <h2>Shipping Method</h2>
+            <p>Select the delivery option for this demonstration order.</p>
+          </div>
+        </div>
+
+        <div class="shipping-methods">
+          <label class="shipping-method-option">
+            <input
+              type="radio"
+              name="shipping_method"
+              value="standard"
+              {% if form.get('shipping_method', 'standard') == 'standard' %}
+                checked
+              {% endif %}
+            >
+
+            <span class="shipping-method-check"></span>
+
+            <span class="shipping-method-details">
+              <strong>Standard Shipping</strong>
+              <small>Estimated delivery in 4–7 business days</small>
+            </span>
+
+            <strong class="shipping-method-price">
+              {% if subtotal >= 75 %}
+                Free
+              {% else %}
+                $7.95
+              {% endif %}
+            </strong>
+          </label>
+
+          <label class="shipping-method-option">
+            <input
+              type="radio"
+              name="shipping_method"
+              value="express"
+              {% if form.get('shipping_method') == 'express' %}
+                checked
+              {% endif %}
+            >
+
+            <span class="shipping-method-check"></span>
+
+            <span class="shipping-method-details">
+              <strong>Express Shipping</strong>
+              <small>Estimated delivery in 1–2 business days</small>
+            </span>
+
+            <strong class="shipping-method-price">$18.00</strong>
+          </label>
+        </div>
+      </section>
+
+      <section class="checkout-card">
+        <div class="checkout-card-heading">
+          <span>04</span>
+
+          <div>
+            <h2>Payment Method</h2>
+            <p>Choose a test payment option. No real payment is processed.</p>
+          </div>
+        </div>
+
+        <div class="test-payment-notice">
+          <strong>Portfolio test mode</strong>
+
+          <p>
+            The payment fields below are visual concepts only and do not
+            collect or transmit real banking information.
+          </p>
+        </div>
+
+        <div class="payment-method-options">
+          <label class="payment-method-option">
+            <input
+              type="radio"
+              name="payment_method"
+              value="Test Card"
+              checked
+            >
+
+            <span class="payment-radio"></span>
+
+            <span>
+              <strong>Credit or Debit Card</strong>
+              <small>Stripe-style test payment concept</small>
+            </span>
+
+            <div class="payment-labels product-payment-labels">
+              <span>VISA</span>
+              <span>MC</span>
+            </div>
+          </label>
+
+          <div class="fake-card-fields" id="fakeCardFields">
+            <div class="form-field form-field-full">
+              <label for="card_number">Card number</label>
+
+              <input
+                id="card_number"
+                type="text"
+                value="4242 4242 4242 4242"
+                readonly
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="card_expiration">Expiration</label>
+
+              <input
+                id="card_expiration"
+                type="text"
+                value="12/30"
+                readonly
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="card_cvc">Security code</label>
+
+              <input
+                id="card_cvc"
+                type="text"
+                value="123"
+                readonly
+              >
+            </div>
+          </div>
+
+          <label class="payment-method-option">
+            <input
+              type="radio"
+              name="payment_method"
+              value="Digital Wallet Concept"
+            >
+
+            <span class="payment-radio"></span>
+
+            <span>
+              <strong>Digital Wallet</strong>
+              <small>Apple Pay or Google Pay placement concept</small>
+            </span>
+
+            <strong class="digital-wallet-label">PAY</strong>
+          </label>
+        </div>
+      </section>
+
+      <button class="place-order-button" type="submit">
+        <span>Place Test Order</span>
+        <strong>${{ "%.2f"|format(total) }}</strong>
+      </button>
+
+      <p class="checkout-submit-note">
+        By placing this test order, you confirm that this is a portfolio
+        demonstration and no real transaction will occur.
+      </p>
+    </div>
+
+    <aside class="checkout-order-summary">
+      <div class="checkout-summary-header">
+        <div>
+          <p class="section-eyebrow">Your Order</p>
+          <h2>Order Summary</h2>
+        </div>
+
+        <a href="{{ url_for('cart') }}">Edit Cart</a>
+      </div>
+
+      <div class="checkout-items">
+        {% for item in items %}
+          <article class="checkout-item">
+            <div class="checkout-item-image">
+              <img
+                src="{{ item['product']['image'] }}"
+                alt="{{ item['product']['name'] }}"
+              >
+
+              <span>{{ item['quantity'] }}</span>
+            </div>
+
+            <div class="checkout-item-information">
+              <h3>{{ item['product']['name'] }}</h3>
+
+              <p>
+                {{ item['color'] }} · {{ item['size'] }}
+              </p>
+            </div>
+
+            <strong>${{ "%.2f"|format(item['line_total']) }}</strong>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="checkout-summary-totals">
+        <div>
+          <span>Subtotal</span>
+          <strong>${{ "%.2f"|format(subtotal) }}</strong>
+        </div>
+
+        <div>
+          <span>Shipping</span>
+          <strong id="checkoutShippingAmount">
+            {% if shipping == 0 %}
+              Free
+            {% else %}
+              ${{ "%.2f"|format(shipping) }}
+            {% endif %}
+          </strong>
+        </div>
+      </div>
+
+      <div class="checkout-final-total">
+        <span>Total</span>
+
+        <div>
+          <small>USD</small>
+          <strong id="checkoutTotalAmount">
+            ${{ "%.2f"|format(total) }}
+          </strong>
+        </div>
+      </div>
+
+      <div class="checkout-security-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+
+        <div>
+          <strong>Secure checkout concept</strong>
+          <p>
+            This demonstration mirrors a protected ecommerce checkout without
+            processing real payment data.
+          </p>
+        </div>
+      </div>
+
+      <div class="checkout-support">
+        <strong>Need assistance?</strong>
+        <p>Customer-support placement can be added here for a real store.</p>
+      </div>
+    </aside>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const shippingOptions = document.querySelectorAll(
+      'input[name="shipping_method"]'
+    );
+
+    const shippingAmount = document.getElementById("checkoutShippingAmount");
+    const totalAmount = document.getElementById("checkoutTotalAmount");
+
+    const subtotal = {{ subtotal|tojson }};
+    const standardShipping = {{ (0 if subtotal >= 75 else 7.95)|tojson }};
+    const expressShipping = 18;
+
+    function updateCheckoutTotal() {
+      const selectedShipping = document.querySelector(
+        'input[name="shipping_method"]:checked'
+      )?.value;
+
+      const shipping =
+        selectedShipping === "express"
+          ? expressShipping
+          : standardShipping;
+
+      shippingAmount.textContent =
+        shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`;
+
+      totalAmount.textContent = `$${(subtotal + shipping).toFixed(2)}`;
+    }
+
+    shippingOptions.forEach((option) => {
+      option.addEventListener("change", updateCheckoutTotal);
+    });
+
+    updateCheckoutTotal();
+  });
+</script>
+{% endblock %}

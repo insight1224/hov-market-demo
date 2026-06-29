@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+
+{% block title %}HOV Market | Modern Apparel & Accessories{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+  <div class="home-hero-overlay"></div>
+
+  <div class="home-hero-content">
+    <p class="hero-eyebrow">The New Creative Standard</p>
+
+    <h1>
+      Designed to move
+      <span>with your vision.</span>
+    </h1>
+
+    <p class="hero-description">
+      Elevated apparel, thoughtful accessories and modern essentials created
+      for businesses, teams and everyday life.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button button-gold" href="{{ url_for('shop') }}">
+        Shop the Collection
+      </a>
+
+      <a
+        class="button button-outline-light"
+        href="{{ url_for('shop', category='Business Apparel') }}"
+      >
+        Explore Business Apparel
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-label">
+    <span></span>
+    Discover More
+  </div>
+</section>
+
+<section class="store-benefits">
+  <article class="benefit-item">
+    <div class="benefit-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h11v10H3z"></path>
+        <path d="M14 9h4l3 3v4h-7z"></path>
+        <circle cx="7" cy="18" r="2"></circle>
+        <circle cx="18" cy="18" r="2"></circle>
+      </svg>
+    </div>
+
+    <div>
+      <h2>Free Shipping</h2>
+      <p>On standard orders over $75</p>
+    </div>
+  </article>
+
+  <article class="benefit-item">
+    <div class="benefit-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 4 7v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V7z"></path>
+        <path d="m9 12 2 2 4-4"></path>
+      </svg>
+    </div>
+
+    <div>
+      <h2>Secure Checkout</h2>
+      <p>Test-mode payment experience</p>
+    </div>
+  </article>
+
+  <article class="benefit-item">
+    <div class="benefit-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 12a8 8 0 1 0 2.3-5.7"></path>
+        <path d="M4 4v5h5"></path>
+      </svg>
+    </div>
+
+    <div>
+      <h2>Easy Returns</h2>
+      <p>Simple 30-day return concept</p>
+    </div>
+  </article>
+
+  <article class="benefit-item">
+    <div class="benefit-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2 9 9H3l5 4-2 7 6-4 6 4-2-7 5-4h-6z"></path>
+      </svg>
+    </div>
+
+    <div>
+      <h2>Quality First</h2>
+      <p>Premium materials and finishes</p>
+    </div>
+  </article>
+</section>
+
+<section class="homepage-section category-section">
+  <div class="section-heading centered-heading">
+    <p class="section-eyebrow">Shop by Collection</p>
+    <h2>Find your everyday essential.</h2>
+
+    <p>
+      Explore thoughtfully selected products designed for creative
+      professionals, modern businesses and growing brands.
+    </p>
+  </div>
+
+  <div class="category-grid">
+    {% for category in categories[:4] %}
+      <a
+        class="category-card"
+        href="{{ url_for('shop', category=category['category']) }}"
+      >
+        <img
+          src="{{ category['image'] }}"
+          alt="{{ category['category'] }}"
+          loading="lazy"
+        >
+
+        <div class="category-card-overlay"></div>
+
+        <div class="category-card-content">
+          <p>{{ category['product_count'] }} Products</p>
+          <h3>{{ category['category'] }}</h3>
+          <span>Shop Collection →</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="homepage-section featured-section">
+  <div class="section-heading heading-with-link">
+    <div>
+      <p class="section-eyebrow">Featured Collection</p>
+      <h2>Made for the way you work.</h2>
+    </div>
+
+    <a class="text-link" href="{{ url_for('shop') }}">
+      View All Products
+      <span>→</span>
+    </a>
+  </div>
+
+  <div class="product-grid">
+    {% for product in featured_products %}
+      <article class="product-card">
+        <a
+          class="product-image-wrap"
+          href="{{ url_for('product_detail', slug=product['slug']) }}"
+        >
+          <img
+            src="{{ product['image'] }}"
+            alt="{{ product['name'] }}"
+            loading="lazy"
+          >
+
+          {% if product['featured'] %}
+            <span class="product-badge">Featured</span>
+          {% endif %}
+
+          <span class="product-quick-view">View Product</span>
+        </a>
+
+        <div class="product-card-content">
+          <p class="product-category">{{ product['category'] }}</p>
+
+          <h3>
+            <a href="{{ url_for('product_detail', slug=product['slug']) }}">
+              {{ product['name'] }}
+            </a>
+          </h3>
+
+          <div class="product-card-bottom">
+            <span class="product-price">
+              ${{ "%.2f"|format(product['price']) }}
+            </span>
+
+            <span class="product-stock">
+              {{ product['stock'] }} available
+            </span>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="brand-story-section">
+  <div class="brand-story-image">
+    <img
+      src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1400&q=85"
+      alt="Modern clothing collection displayed in a creative studio"
+      loading="lazy"
+    >
+
+    <div class="brand-image-label">
+      <strong>Designed with purpose.</strong>
+      <span>Created for the everyday.</span>
+    </div>
+  </div>
+
+  <div class="brand-story-content">
+    <p class="section-eyebrow">The HOV Market Story</p>
+
+    <h2>Style that supports your next move.</h2>
+
+    <p>
+      HOV Market is a demonstration of how a modern ecommerce brand can combine
+      strong visuals, intuitive shopping and thoughtful product presentation.
+    </p>
+
+    <p>
+      From individual customers to full teams, every part of this experience is
+      designed to make browsing, purchasing and order management feel simple.
+    </p>
+
+    <a class="button button-forest" href="{{ url_for('shop') }}">
+      Explore the Store
+    </a>
+  </div>
+</section>
+
+<section class="homepage-section business-section">
+  <div class="business-panel">
+    <div class="business-copy">
+      <p class="section-eyebrow">For Teams & Businesses</p>
+
+      <h2>Bring your brand into the real world.</h2>
+
+      <p>
+        Create a coordinated look for employees, events, pop-ups and
+        customer-facing teams with polished apparel concepts.
+      </p>
+
+      <div class="business-points">
+        <span>Staff uniforms</span>
+        <span>Event apparel</span>
+        <span>Company merchandise</span>
+        <span>Team collections</span>
+      </div>
+
+      <a
+        class="button button-gold"
+        href="{{ url_for('shop', category='Business Apparel') }}"
+      >
+        Shop Business Apparel
+      </a>
+    </div>
+
+    <div class="business-image">
+      <img
+        src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=85"
+        alt="Coordinated apparel collection"
+        loading="lazy"
+      >
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-section">
+  <div class="testimonial-stars" aria-label="Five star rating">
+    ★ ★ ★ ★ ★
+  </div>
+
+  <blockquote>
+    “A polished online-store experience that makes the products feel
+    intentional, professional and easy to purchase.”
+  </blockquote>
+
+  <p>HOV Market Demonstration Review</p>
+</section>
+
+<section class="homepage-section instagram-section">
+  <div class="section-heading centered-heading compact-heading">
+    <p class="section-eyebrow">Follow the Look</p>
+    <h2>@hovmarket</h2>
+    <p>A visual feed concept for product launches, brand stories and customer content.</p>
+  </div>
+
+  <div class="social-image-grid">
+    <a href="#" aria-label="View social media post">
+      <img
+        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85"
+        alt="Modern fashion styling"
+        loading="lazy"
+      >
+      <span>View Post</span>
+    </a>
+
+    <a href="#" aria-label="View social media post">
+      <img
+        src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=700&q=85"
+        alt="Minimal clothing store"
+        loading="lazy"
+      >
+      <span>View Post</span>
+    </a>
+
+    <a href="#" aria-label="View social media post">
+      <img
+        src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=85"
+        alt="Apparel displayed on a rack"
+        loading="lazy"
+      >
+      <span>View Post</span>
+    </a>
+
+    <a href="#" aria-label="View social media post">
+      <img
+        src="https://images.unsplash.com/photo-1506629905607-d9c297d6d86b?auto=format&fit=crop&w=700&q=85"
+        alt="Lifestyle apparel concept"
+        loading="lazy"
+      >
+      <span>View Post</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

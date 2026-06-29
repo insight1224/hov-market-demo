@@ -1,0 +1,483 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product['name'] }} | HOV Market{% endblock %}
+
+{% block content %}
+<section class="product-detail-section">
+  <div class="product-breadcrumbs">
+    <a href="{{ url_for('home') }}">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('shop') }}">Shop</a>
+    <span>/</span>
+    <a href="{{ url_for('shop', category=product['category']) }}">
+      {{ product['category'] }}
+    </a>
+    <span>/</span>
+    <strong>{{ product['name'] }}</strong>
+  </div>
+
+  <div class="product-detail-grid">
+    <div class="product-gallery">
+      <div class="product-main-image">
+        <img
+          id="mainProductImage"
+          src="{{ product['image'] }}"
+          alt="{{ product['name'] }}"
+        >
+
+        {% if product['featured'] %}
+          <span class="product-detail-badge">Featured</span>
+        {% endif %}
+      </div>
+
+      <div class="product-thumbnail-row">
+        <button
+          class="product-thumbnail is-active"
+          type="button"
+          data-image="{{ product['image'] }}"
+          aria-label="View main product image"
+        >
+          <img src="{{ product['image'] }}" alt="">
+        </button>
+
+        <button
+          class="product-thumbnail product-thumbnail-placeholder"
+          type="button"
+          data-image="{{ product['image'] }}"
+          aria-label="View alternate product image"
+        >
+          <span>Detail</span>
+        </button>
+
+        <button
+          class="product-thumbnail product-thumbnail-placeholder"
+          type="button"
+          data-image="{{ product['image'] }}"
+          aria-label="View product material image"
+        >
+          <span>Fabric</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="product-information">
+      <p class="product-detail-category">{{ product['category'] }}</p>
+
+      <h1>{{ product['name'] }}</h1>
+
+      <div class="product-rating-row">
+        <span class="product-stars">★★★★★</span>
+        <span>4.9</span>
+        <a href="#productReviews">18 reviews</a>
+      </div>
+
+      <p class="product-detail-price">
+        ${{ "%.2f"|format(product['price']) }}
+      </p>
+
+      <p class="product-payment-note">
+        Four interest-free payment concept installments available at checkout.
+      </p>
+
+      <div class="product-divider"></div>
+
+      <p class="product-description">
+        {{ product['description'] }}
+      </p>
+
+      <form
+        class="add-to-cart-form"
+        method="post"
+        action="{{ url_for('add_to_cart') }}"
+      >
+        <input type="hidden" name="product_id" value="{{ product['id'] }}">
+
+        <fieldset class="product-option-group">
+          <legend>
+            Color
+            <span id="selectedColorLabel">Select a color</span>
+          </legend>
+
+          <div class="option-button-row">
+            {% for color in colors %}
+              <label class="product-option-button">
+                <input type="radio" name="color" value="{{ color }}" required>
+                <span>{{ color }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <fieldset class="product-option-group">
+          <div class="product-option-heading">
+            <legend>
+              Size
+              <span id="selectedSizeLabel">Select a size</span>
+            </legend>
+
+            <button
+              class="size-guide-button"
+              id="sizeGuideButton"
+              type="button"
+            >
+              Size Guide
+            </button>
+          </div>
+
+          <div class="option-button-row">
+            {% for size in sizes %}
+              <label class="product-option-button size-option-button">
+                <input type="radio" name="size" value="{{ size }}" required>
+                <span>{{ size }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <div class="product-purchase-row">
+          <div class="quantity-selector">
+            <button
+              id="decreaseQuantity"
+              type="button"
+              aria-label="Decrease quantity"
+            >
+              −
+            </button>
+
+            <input
+              id="productQuantity"
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+              max="10"
+              aria-label="Quantity"
+            >
+
+            <button
+              id="increaseQuantity"
+              type="button"
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+          </div>
+
+          <button class="add-to-cart-button" type="submit">
+            Add to Cart
+            <span>${{ "%.2f"|format(product['price']) }}</span>
+          </button>
+        </div>
+
+        <button class="buy-now-button" type="submit" name="buy_now" value="1">
+          Buy It Now
+        </button>
+      </form>
+
+      <div class="product-stock-message">
+        <span class="stock-indicator"></span>
+
+        {% if product['stock'] > 15 %}
+          <p>
+            In stock and ready to order.
+            <strong>{{ product['stock'] }} available.</strong>
+          </p>
+        {% else %}
+          <p>
+            Limited stock available.
+            <strong>Only {{ product['stock'] }} remaining.</strong>
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="product-service-details">
+        <details open>
+          <summary>Product Details</summary>
+
+          <div>
+            <p>
+              Designed as a premium ecommerce product concept with a polished,
+              modern presentation and clear purchasing options.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Shipping &amp; Returns</summary>
+
+          <div>
+            <p>
+              Standard shipping is free on orders over $75. This demonstration
+              store includes a 30-day return-policy concept.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Care Instructions</summary>
+
+          <div>
+            <p>
+              Follow the garment label instructions. Wash with similar colors
+              and avoid high heat when possible.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="secure-checkout-panel">
+        <p>Secure test checkout concept</p>
+
+        <div class="payment-labels product-payment-labels">
+          <span>VISA</span>
+          <span>MC</span>
+          <span>AMEX</span>
+          <span>PAY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="product-feature-strip">
+  <article>
+    <strong>Premium Quality</strong>
+    <span>Thoughtfully selected materials</span>
+  </article>
+
+  <article>
+    <strong>Easy Ordering</strong>
+    <span>Simple product options and checkout</span>
+  </article>
+
+  <article>
+    <strong>Secure Concept</strong>
+    <span>Test-mode payment experience</span>
+  </article>
+</section>
+
+{% if related_products %}
+<section class="related-products-section">
+  <div class="section-heading heading-with-link">
+    <div>
+      <p class="section-eyebrow">You May Also Like</p>
+      <h2>Complete the collection.</h2>
+    </div>
+
+    <a
+      class="text-link"
+      href="{{ url_for('shop', category=product['category']) }}"
+    >
+      View {{ product['category'] }}
+      <span>→</span>
+    </a>
+  </div>
+
+  <div class="product-grid">
+    {% for related in related_products %}
+      <article class="product-card">
+        <a
+          class="product-image-wrap"
+          href="{{ url_for('product_detail', slug=related['slug']) }}"
+        >
+          <img
+            src="{{ related['image'] }}"
+            alt="{{ related['name'] }}"
+            loading="lazy"
+          >
+
+          <span class="product-quick-view">View Product</span>
+        </a>
+
+        <div class="product-card-content">
+          <p class="product-category">{{ related['category'] }}</p>
+
+          <h3>
+            <a href="{{ url_for('product_detail', slug=related['slug']) }}">
+              {{ related['name'] }}
+            </a>
+          </h3>
+
+          <div class="product-card-bottom">
+            <span class="product-price">
+              ${{ "%.2f"|format(related['price']) }}
+            </span>
+
+            <span class="product-stock">
+              {{ related['stock'] }} available
+            </span>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="product-reviews-section" id="productReviews">
+  <div class="reviews-summary">
+    <p class="section-eyebrow">Customer Feedback</p>
+    <h2>Rated 4.9 out of 5.</h2>
+
+    <div class="large-rating">
+      <span>★★★★★</span>
+      <strong>4.9</strong>
+    </div>
+
+    <p>
+      Review content is included as part of this portfolio ecommerce
+      demonstration.
+    </p>
+  </div>
+
+  <div class="review-cards">
+    <article>
+      <div class="product-stars">★★★★★</div>
+      <h3>Exactly what I expected</h3>
+      <p>
+        The product presentation was clear, and choosing the options was
+        simple from start to finish.
+      </p>
+      <span>Verified Demo Customer</span>
+    </article>
+
+    <article>
+      <div class="product-stars">★★★★★</div>
+      <h3>Professional shopping experience</h3>
+      <p>
+        Everything felt polished, from the product details to the cart and
+        checkout process.
+      </p>
+      <span>Verified Demo Customer</span>
+    </article>
+  </div>
+</section>
+
+<div class="size-guide-modal" id="sizeGuideModal" aria-hidden="true">
+  <div class="size-guide-overlay" id="sizeGuideOverlay"></div>
+
+  <div class="size-guide-content">
+    <button
+      class="size-guide-close"
+      id="sizeGuideClose"
+      type="button"
+      aria-label="Close size guide"
+    >
+      &times;
+    </button>
+
+    <p class="section-eyebrow">Product Sizing</p>
+    <h2>Size Guide</h2>
+
+    <div class="size-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest</th>
+            <th>Length</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>S</td>
+            <td>36–38"</td>
+            <td>27"</td>
+          </tr>
+          <tr>
+            <td>M</td>
+            <td>39–41"</td>
+            <td>28"</td>
+          </tr>
+          <tr>
+            <td>L</td>
+            <td>42–44"</td>
+            <td>29"</td>
+          </tr>
+          <tr>
+            <td>XL</td>
+            <td>45–48"</td>
+            <td>30"</td>
+          </tr>
+          <tr>
+            <td>2XL</td>
+            <td>49–52"</td>
+            <td>31"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="size-guide-note">
+      Measurements are shown as a demonstration sizing concept.
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const quantityInput = document.getElementById("productQuantity");
+    const decreaseButton = document.getElementById("decreaseQuantity");
+    const increaseButton = document.getElementById("increaseQuantity");
+
+    decreaseButton?.addEventListener("click", () => {
+      const currentValue = Number(quantityInput.value) || 1;
+      quantityInput.value = Math.max(1, currentValue - 1);
+    });
+
+    increaseButton?.addEventListener("click", () => {
+      const currentValue = Number(quantityInput.value) || 1;
+      quantityInput.value = Math.min(10, currentValue + 1);
+    });
+
+    document.querySelectorAll('input[name="color"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        document.getElementById("selectedColorLabel").textContent = input.value;
+      });
+    });
+
+    document.querySelectorAll('input[name="size"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        document.getElementById("selectedSizeLabel").textContent = input.value;
+      });
+    });
+
+    const mainImage = document.getElementById("mainProductImage");
+
+    document.querySelectorAll(".product-thumbnail").forEach((thumbnail) => {
+      thumbnail.addEventListener("click", () => {
+        document
+          .querySelectorAll(".product-thumbnail")
+          .forEach((item) => item.classList.remove("is-active"));
+
+        thumbnail.classList.add("is-active");
+        mainImage.src = thumbnail.dataset.image;
+      });
+    });
+
+    const sizeGuideModal = document.getElementById("sizeGuideModal");
+    const sizeGuideButton = document.getElementById("sizeGuideButton");
+    const sizeGuideClose = document.getElementById("sizeGuideClose");
+    const sizeGuideOverlay = document.getElementById("sizeGuideOverlay");
+
+    function openSizeGuide() {
+      sizeGuideModal.classList.add("is-open");
+      sizeGuideModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeSizeGuide() {
+      sizeGuideModal.classList.remove("is-open");
+      sizeGuideModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    sizeGuideButton?.addEventListener("click", openSizeGuide);
+    sizeGuideClose?.addEventListener("click", closeSizeGuide);
+    sizeGuideOverlay?.addEventListener("click", closeSizeGuide);
+  });
+</script>
+{% endblock %}

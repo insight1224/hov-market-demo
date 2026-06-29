@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmed | HOV Market{% endblock %}
+
+{% block content %}
+<section class="order-success-page">
+  <div class="order-success-hero">
+    <div class="success-checkmark">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="m7.5 12.5 3 3 6-7"></path>
+      </svg>
+    </div>
+
+    <p class="section-eyebrow">Test Order Confirmed</p>
+
+    <h1>Thank you for your order.</h1>
+
+    <p>
+      Your demonstration order has been created successfully. No real payment
+      was processed.
+    </p>
+
+    <div class="order-number-box">
+      <span>Order Number</span>
+      <strong>{{ order['order_number'] }}</strong>
+    </div>
+  </div>
+
+  <div class="order-success-layout">
+    <div class="order-success-main">
+      <section class="confirmation-card">
+        <div class="confirmation-card-heading">
+          <div>
+            <p class="section-eyebrow">Order Details</p>
+            <h2>Items in your order</h2>
+          </div>
+
+          <span class="status-badge status-new">
+            {{ order['order_status'] }}
+          </span>
+        </div>
+
+        <div class="confirmation-items">
+          {% for item in order_items %}
+            <article class="confirmation-item">
+              <div class="confirmation-item-placeholder">
+                <span>{{ item['quantity'] }}</span>
+              </div>
+
+              <div class="confirmation-item-info">
+                <h3>{{ item['product_name'] }}</h3>
+
+                <p>
+                  {{ item['color'] }} · {{ item['size'] }}
+                </p>
+
+                <small>
+                  ${{ "%.2f"|format(item['unit_price']) }} each
+                </small>
+              </div>
+
+              <strong>
+                ${{ "%.2f"|format(item['line_total']) }}
+              </strong>
+            </article>
+          {% endfor %}
+        </div>
+
+        <div class="confirmation-totals">
+          <div>
+            <span>Subtotal</span>
+            <strong>${{ "%.2f"|format(order['subtotal']) }}</strong>
+          </div>
+
+          <div>
+            <span>Shipping</span>
+            <strong>
+              {% if order['shipping'] == 0 %}
+                Free
+              {% else %}
+                ${{ "%.2f"|format(order['shipping']) }}
+              {% endif %}
+            </strong>
+          </div>
+
+          <div class="confirmation-total-final">
+            <span>Total</span>
+            <strong>${{ "%.2f"|format(order['total']) }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="confirmation-card">
+        <div class="confirmation-card-heading">
+          <div>
+            <p class="section-eyebrow">What Happens Next</p>
+            <h2>Order progress</h2>
+          </div>
+        </div>
+
+        <div class="order-timeline">
+          <article class="timeline-step is-complete">
+            <span>1</span>
+
+            <div>
+              <strong>Order received</strong>
+              <p>Your demonstration order has been saved.</p>
+            </div>
+          </article>
+
+          <article class="timeline-step">
+            <span>2</span>
+
+            <div>
+              <strong>Processing</strong>
+              <p>The store team prepares and reviews the order.</p>
+            </div>
+          </article>
+
+          <article class="timeline-step">
+            <span>3</span>
+
+            <div>
+              <strong>Shipped or ready for pickup</strong>
+              <p>Fulfillment details would be sent to the customer.</p>
+            </div>
+          </article>
+
+          <article class="timeline-step">
+            <span>4</span>
+
+            <div>
+              <strong>Delivered</strong>
+              <p>The order is completed and marked delivered.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="order-success-actions">
+        <a class="button button-forest" href="{{ url_for('shop') }}">
+          Continue Shopping
+        </a>
+
+        <a class="button success-admin-button" href="{{ url_for('admin_login') }}">
+          View Store Admin
+        </a>
+      </div>
+    </div>
+
+    <aside class="order-success-sidebar">
+      <section class="confirmation-side-card">
+        <p class="section-eyebrow">Customer</p>
+        <h2>Contact Information</h2>
+
+        <dl class="confirmation-details">
+          <div>
+            <dt>Name</dt>
+            <dd>{{ order['customer_name'] }}</dd>
+          </div>
+
+          <div>
+            <dt>Email</dt>
+            <dd>{{ order['email'] }}</dd>
+          </div>
+
+          {% if order['phone'] %}
+            <div>
+              <dt>Phone</dt>
+              <dd>{{ order['phone'] }}</dd>
+            </div>
+          {% endif %}
+        </dl>
+      </section>
+
+      <section class="confirmation-side-card">
+        <p class="section-eyebrow">Delivery</p>
+        <h2>Shipping Information</h2>
+
+        <address>
+          {{ order['customer_name'] }}<br>
+          {{ order['address'] }}<br>
+          {{ order['city'] }}, {{ order['state'] }}
+          {{ order['zip_code'] }}
+        </address>
+
+        <div class="side-card-divider"></div>
+
+        <dl class="confirmation-details">
+          <div>
+            <dt>Shipping Method</dt>
+            <dd>
+              {% if order['shipping_method'] == 'express' %}
+                Express Shipping
+              {% else %}
+                Standard Shipping
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="confirmation-side-card">
+        <p class="section-eyebrow">Payment</p>
+        <h2>Payment Summary</h2>
+
+        <dl class="confirmation-details">
+          <div>
+            <dt>Method</dt>
+            <dd>{{ order['payment_method'] }}</dd>
+          </div>
+
+          <div>
+            <dt>Status</dt>
+            <dd>
+              <span class="payment-status-approved">
+                {{ order['payment_status'] }}
+              </span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="test-order-reminder">
+          This was a test-mode transaction. No real card was charged.
+        </div>
+      </section>
+
+      <section class="order-help-card">
+        <h2>Need help?</h2>
+
+        <p>
+          A real ecommerce store could include support contact information,
+          return instructions and order-tracking links here.
+        </p>
+      </section>
+    </aside>
+  </div>
+</section>
+{% endblock %}
